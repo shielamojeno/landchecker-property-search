@@ -1,0 +1,22 @@
+# On a Mac with Homebrew Postgres, your macOS user is already a superuser
+# with no password, so DB_USERNAME / DB_PASSWORD / DB_HOST can stay unset.
+# With Docker or a remote DB, set them (or DATABASE_URL).
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+  host: <%= ENV["DB_HOST"] %>
+  username: <%= ENV["DB_USERNAME"] %>
+  password: <%= ENV["DB_PASSWORD"] %>
+
+development:
+  <<: *default
+  database: landchecker_development
+
+test:
+  <<: *default
+  database: landchecker_test
+
+production:
+  <<: *default
+  url: <%= ENV["DATABASE_URL"] %>
